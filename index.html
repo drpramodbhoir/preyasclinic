@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preyas Clinic – Dr. Pramod Kashinath Bhoir</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3c34;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --gold: #c9a84c;
+    --cream: #f8f4ed;
+    --cream-dark: #efe8d8;
+    --text: #1c1c1c;
+    --text-muted: #5a5a5a;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-dark);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(82,183,136,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* decorative circles */
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(82,183,136,0.12);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .clinic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+    width: fit-content;
+    margin-bottom: 32px;
+  }
+
+  .clinic-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+
+  .hero-title span {
+    color: var(--green-light);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--gold);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 36px;
+  }
+
+  .qual-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .qual-tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #d4b060;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.6);
+  }
+
+  /* Hero Right – photo panel */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .photo-wrap {
+    position: relative;
+    width: 380px;
+    max-width: 90%;
+    z-index: 1;
+  }
+
+  .photo-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(8%) contrast(1.05);
+  }
+
+  .photo-accent {
+    position: absolute;
+    bottom: -1px; left: -30px;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 50%, var(--green-light) 100%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .photo-frame {
+    position: absolute;
+    top: 30px; left: -20px;
+    right: 20px; bottom: -1px;
+    border: 1px solid rgba(82,183,136,0.25);
+    pointer-events: none;
+  }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: var(--green-mid);
+    padding: 24px 60px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .info-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .info-item strong { display: block; font-size: 13px; opacity: 0.7; font-weight: 400; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { color: var(--green-mid); font-style: italic; }
+
+  .section-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    padding: 28px 24px;
+    border-left: 3px solid var(--green-light);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .about-right {
+    position: relative;
+  }
+
+  .doc-card {
+    background: var(--green-dark);
+    border-radius: 4px;
+    padding: 40px;
+    color: var(--white);
+  }
+
+  .doc-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .doc-card-title {
+    color: var(--green-light);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .doc-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .doc-detail-icon { color: var(--gold); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 40px 32px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+
+  .service-card:hover {
+    border-color: var(--green-light);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,106,79,0.1);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--green-dark);
+  }
+
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--green-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact .section-title { color: var(--white); }
+  .contact .section-label { color: var(--green-light); }
+  .contact .section-body { color: rgba(255,255,255,0.6); }
+
+  .contact-details { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    background: rgba(82,183,136,0.15);
+    border: 1px solid rgba(82,183,136,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-item strong { color: var(--white); display: block; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+
+  .map-placeholder {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+  }
+
+  .map-placeholder .big-icon { font-size: 48px; opacity: 0.3; }
+
+  .map-address {
+    margin-top: 24px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 20px 24px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .map-address strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f2520;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+  footer a { color: var(--green-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 32px 40px; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; gap: 40px; padding: 60px 32px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 60px 32px; }
+    section { padding: 60px 32px; }
+    .info-strip { padding: 20px 32px; gap: 24px; }
+    footer { padding: 24px 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="clinic-badge">Preyas Clinic</span>
+    <h1 class="hero-title">Dr. Pramod<br><span>Kashinath Bhoir</span></h1>
+    <p class="hero-subtitle">Homoeopathic &amp; General Practitioner</p>
+    <div class="hero-divider"></div>
+    <div class="qual-row">
+      <span class="qual-tag">BHMS</span>
+      <span class="qual-tag">CCMP</span>
+      <span class="qual-tag">Homoeopathic Consultant</span>
+      <span class="qual-tag">Allopathic GP</span>
+    </div>
+    <div class="cta-row">
+      <a href="tel:9420278837" class="btn-primary">📞 Call Now</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="btn-outline">📍 Get Directions</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-wrap">
+      <div class="photo-frame"></div>
+      <div class="photo-accent"></div>
+      <img src="dr.jpeg" alt="Dr. Pramod Kashinath Bhoir">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFO STRIP ═══ -->
+<div class="info-strip">
+  <div class="info-item">
+    <div class="info-icon">📞</div>
+    <div>
+      <strong>Contact</strong>
+      +91 94202 78837
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div>
+      <strong>Location</strong>
+      Saralgaon, Murbad, Thane
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🏥</div>
+    <div>
+      <strong>Speciality</strong>
+      Homoeopathy &amp; General Practice
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📅</div>
+    <div>
+      <strong>Consultation</strong>
+      9AM–2PM | 4PM–9PM (Sun: Emergency 10AM–1PM)
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about">
+  <div class="about-left">
+    <p class="section-label">About the Doctor</p>
+    <h2 class="section-title">Compassionate Care,<br><em>Holistic Healing</em></h2>
+    <p class="section-body">
+      Dr. Pramod Kashinath Bhoir is a qualified Homoeopathic Consultant and Allopathic General Practitioner serving the community of Saralgaon and surrounding areas in Murbad Taluka, Thane District. With a deep commitment to patient well-being, he combines classical homoeopathic principles with modern general medicine to deliver comprehensive, personalized healthcare.
+    </p>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">BHMS</div>
+        <div class="stat-label">Homoeopathy Degree</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">CCMP</div>
+        <div class="stat-label">Certified Practitioner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Specialities Offered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="doc-card">
+      <div class="doc-card-name">Dr. Pramod K. Bhoir</div>
+      <div class="doc-card-title">Homoeopathic Consultant · Allopathic GP</div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">🎓</span>
+        <span>BHMS (Bachelor of Homoeopathic Medicine &amp; Surgery)</span>
+      </div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">📜</span>
+        <span>CCMP (Certificate Course in Materia Pura)</span>
+      </div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">🎂</span>
+        <span>Date of Birth: 14th July 1986</span>
+      </div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">🏥</span>
+        <span>Preyas Clinic, Saralgaon</span>
+      </div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">📍</span>
+        <span>Taluka Murbad, District Thane – 421401</span>
+      </div>
+      <div class="doc-detail-row">
+        <span class="doc-detail-icon">📞</span>
+        <span>+91 94202 78837</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services">
+  <div class="services-header">
+    <div>
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+    <p style="color: var(--text-muted); font-size: 15px; max-width: 360px;">Delivering trusted medical care through both homoeopathic and allopathic disciplines.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Homoeopathic Consultation</div>
+      <p class="service-desc">Classical homoeopathic treatment tailored to each patient's constitution. Effective for chronic and acute conditions alike.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <div class="service-name">General Practice (Allopathic)</div>
+      <p class="service-desc">Diagnosis and treatment of common illnesses, infections, fevers, and day-to-day health concerns using modern medicine.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👨‍👩‍👧</div>
+      <div class="service-name">Family Healthcare</div>
+      <p class="service-desc">Comprehensive care for all age groups — from infants and children to adults and the elderly — under one roof.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <div class="service-name">Chronic Disease Management</div>
+      <p class="service-desc">Long-term management of conditions such as diabetes, hypertension, skin disorders, and respiratory issues.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤒</div>
+      <div class="service-name">Fever &amp; Infection Treatment</div>
+      <p class="service-desc">Prompt diagnosis and treatment of viral, bacterial, and seasonal infections for fast, safe recovery.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧠</div>
+      <div class="service-name">Preventive &amp; Wellness Care</div>
+      <p class="service-desc">Guidance on diet, lifestyle, and preventive measures to help patients maintain long-term health and well-being.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div>
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Visit the <em>Clinic</em></h2>
+    <p class="section-body">We welcome walk-in patients and appointments. Located conveniently in Saralgaon, easily accessible from Murbad and nearby villages.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <strong>Address</strong>
+          Preyas Clinic, Saralgaon,<br>
+          Taluka Murbad, District Thane,<br>
+          Maharashtra – 421401
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:9420278837" style="color: var(--green-light);">+91 94202 78837</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div>
+          <strong>Hours</strong>
+          Morning: 9:00 AM – 2:00 PM<br>
+          Evening: 4:00 PM – 9:00 PM<br>
+          <span style="color: #ff6b6b; font-size: 13px;">Sunday: Emergency Only – 10:00 AM to 1:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="map-placeholder" style="text-decoration:none; cursor:pointer;">
+      <div class="big-icon">🗺️</div>
+      <p>Saralgaon, Murbad Taluka</p>
+      <p style="font-size:12px;">Thane District, Maharashtra 421401</p>
+      <p style="font-size:12px; color: var(--green-light); margin-top:8px;">▶ Click to Open in Google Maps</p>
+    </a>
+    <div class="map-address">
+      <strong>📍 Preyas Clinic</strong>
+      Saralgaon, Taluka Murbad, Dist. Thane, Maharashtra – 421401<br>
+      Dr. Pramod Kashinath Bhoir · BHMS, CCMP
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2025 Preyas Clinic · Dr. Pramod Kashinath Bhoir · All rights reserved.</p>
+  <p>Saralgaon, Murbad, Thane – <a href="tel:9420278837">+91 94202 78837</a></p>
+</footer>
+
+</body>
+</html>
