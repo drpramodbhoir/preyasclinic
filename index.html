@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Preyas Clinic – Dr. Pramod Kashinath Bhoir</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,6 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -32,374 +31,318 @@
   /* ── HERO ── */
   .hero {
     background: var(--green-dark);
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     position: relative;
     overflow: hidden;
+    padding: 60px 24px 48px;
+    text-align: center;
   }
 
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 70% 40%, rgba(82,183,136,0.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 70% 30%, rgba(82,183,136,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.10) 0%, transparent 50%);
     pointer-events: none;
   }
 
-  /* decorative circles */
+  /* decorative circle */
   .hero::after {
     content: '';
     position: absolute;
-    width: 500px; height: 500px;
+    width: 340px; height: 340px;
     border-radius: 50%;
     border: 1px solid rgba(82,183,136,0.12);
-    top: -100px; right: -100px;
+    top: -80px; right: -80px;
     pointer-events: none;
   }
 
-  .hero-left {
-    padding: 80px 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    z-index: 1;
-    animation: fadeUp 0.9s ease both;
+  .hero-inner { position: relative; z-index: 1; animation: fadeUp 0.9s ease both; }
+
+  /* Photo */
+  .hero-photo {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    border: 3px solid rgba(82,183,136,0.45);
+    overflow: hidden;
+    margin: 0 auto 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    box-shadow: 0 0 0 6px rgba(82,183,136,0.12);
+  }
+
+  .hero-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .clinic-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     background: rgba(201,168,76,0.15);
     border: 1px solid rgba(201,168,76,0.4);
     color: var(--gold);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 2px;
-    width: fit-content;
-    margin-bottom: 32px;
+    margin-bottom: 22px;
   }
 
   .clinic-badge::before {
     content: '';
-    width: 6px; height: 6px;
+    width: 5px; height: 5px;
     background: var(--gold);
     border-radius: 50%;
   }
 
   .hero-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 5vw, 76px);
+    font-size: clamp(38px, 9vw, 64px);
     font-weight: 700;
     color: var(--white);
-    line-height: 1.05;
+    line-height: 1.08;
     margin-bottom: 8px;
   }
 
-  .hero-title span {
-    color: var(--green-light);
-    font-style: italic;
-  }
+  .hero-title span { color: var(--green-light); font-style: italic; }
 
   .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(18px, 2vw, 24px);
+    font-size: clamp(16px, 4.5vw, 22px);
     color: var(--gold);
     font-weight: 400;
-    letter-spacing: 1px;
-    margin-bottom: 40px;
+    letter-spacing: 0.8px;
+    margin-bottom: 28px;
   }
 
   .hero-divider {
-    width: 60px;
+    width: 48px;
     height: 2px;
     background: linear-gradient(90deg, var(--gold), transparent);
-    margin-bottom: 36px;
+    margin: 0 auto 24px;
   }
 
   .qual-row {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 48px;
+    justify-content: center;
+    margin-bottom: 36px;
   }
 
   .qual-tag {
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.15);
     color: rgba(255,255,255,0.85);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
-    letter-spacing: 1px;
-    padding: 6px 14px;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
     border-radius: 2px;
     text-transform: uppercase;
   }
 
   .cta-row {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
+    justify-content: center;
   }
 
   .btn-primary {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: var(--gold);
     color: var(--green-dark);
     font-weight: 600;
     font-size: 13px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    padding: 16px 28px;
+    padding: 14px 24px;
     text-decoration: none;
     border-radius: 2px;
     transition: all 0.3s ease;
   }
 
-  .btn-primary:hover {
-    background: #d4b060;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
-  }
+  .btn-primary:active { background: #d4b060; transform: scale(0.97); }
 
   .btn-outline {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     border: 1px solid rgba(255,255,255,0.35);
     color: var(--white);
     font-weight: 500;
     font-size: 13px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    padding: 16px 28px;
+    padding: 14px 24px;
     text-decoration: none;
     border-radius: 2px;
     transition: all 0.3s ease;
-  }
-
-  .btn-outline:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.6);
-  }
-
-  /* Hero Right – photo panel */
-  .hero-right {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 0;
-    animation: fadeUp 0.9s 0.2s ease both;
-  }
-
-  .photo-wrap {
-    position: relative;
-    width: 380px;
-    max-width: 90%;
-    z-index: 1;
-  }
-
-  .photo-wrap img {
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: grayscale(8%) contrast(1.05);
-  }
-
-  .photo-accent {
-    position: absolute;
-    bottom: -1px; left: -30px;
-    width: 60px;
-    height: 100%;
-    background: linear-gradient(180deg, transparent 50%, var(--green-light) 100%);
-    opacity: 0.25;
-    pointer-events: none;
-  }
-
-  .photo-frame {
-    position: absolute;
-    top: 30px; left: -20px;
-    right: 20px; bottom: -1px;
-    border: 1px solid rgba(82,183,136,0.25);
-    pointer-events: none;
   }
 
   /* ── INFO STRIP ── */
   .info-strip {
     background: var(--green-mid);
-    padding: 24px 60px;
-    display: flex;
-    gap: 48px;
-    align-items: center;
-    flex-wrap: wrap;
+    padding: 0;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .info-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     color: var(--white);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
+    padding: 18px 16px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
   }
 
+  .info-item:nth-child(2n) { border-right: none; }
+  .info-item:nth-last-child(-n+2) { border-bottom: none; }
+
   .info-icon {
-    width: 36px; height: 36px;
+    width: 32px; height: 32px;
     background: rgba(255,255,255,0.12);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
-    font-size: 15px;
+    font-size: 14px;
   }
 
-  .info-item strong { display: block; font-size: 13px; opacity: 0.7; font-weight: 400; }
+  .info-text strong { display: block; font-size: 11px; opacity: 0.65; font-weight: 400; margin-bottom: 2px; }
+  .info-text span { font-size: 12px; line-height: 1.4; }
 
   /* ── SECTIONS ── */
-  section { padding: 100px 60px; }
+  section { padding: 60px 20px; }
 
   .section-label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--green-mid);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .section-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 4vw, 56px);
+    font-size: clamp(32px, 8vw, 52px);
     font-weight: 700;
     line-height: 1.1;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .section-title em { color: var(--green-mid); font-style: italic; }
 
   .section-body {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.8;
     color: var(--text-muted);
-    max-width: 560px;
   }
 
   /* ── ABOUT ── */
-  .about {
-    background: var(--white);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
+  .about { background: var(--white); }
 
   .about-stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 48px;
+    gap: 14px;
+    margin-top: 36px;
   }
 
   .stat-card {
     background: var(--cream);
-    padding: 28px 24px;
+    padding: 22px 18px;
     border-left: 3px solid var(--green-light);
     border-radius: 0 4px 4px 0;
   }
 
   .stat-num {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 44px;
+    font-size: 36px;
     font-weight: 700;
     color: var(--green-dark);
     line-height: 1;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
-  .stat-label {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-
-  .about-right {
-    position: relative;
-  }
+  .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
   .doc-card {
     background: var(--green-dark);
     border-radius: 4px;
-    padding: 40px;
+    padding: 28px 24px;
     color: var(--white);
+    margin-top: 36px;
   }
 
   .doc-card-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .doc-card-title {
     color: var(--green-light);
-    font-size: 13px;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     font-weight: 500;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 
   .doc-detail-row {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
-    font-size: 14px;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
     color: rgba(255,255,255,0.8);
     line-height: 1.5;
   }
 
-  .doc-detail-icon { color: var(--gold); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .doc-detail-icon { color: var(--gold); font-size: 15px; margin-top: 1px; flex-shrink: 0; }
 
   /* ── SERVICES ── */
   .services { background: var(--cream); }
 
-  .services-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 60px;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
+  .services-header { margin-bottom: 36px; }
 
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
 
   .service-card {
     background: var(--white);
-    padding: 40px 32px;
+    padding: 24px 18px;
     border-radius: 4px;
     position: relative;
     overflow: hidden;
-    transition: all 0.3s ease;
     border: 1px solid transparent;
+    transition: all 0.3s ease;
   }
 
-  .service-card:hover {
+  .service-card:active {
     border-color: var(--green-light);
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(45,106,79,0.1);
+    box-shadow: 0 8px 24px rgba(45,106,79,0.1);
   }
 
   .service-card::before {
@@ -408,137 +351,230 @@
     top: 0; left: 0; right: 0;
     height: 3px;
     background: linear-gradient(90deg, var(--green-mid), var(--green-light));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+    opacity: 0;
+    transition: opacity 0.3s;
   }
 
-  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:active::before { opacity: 1; }
 
   .service-icon {
-    width: 56px; height: 56px;
+    width: 44px; height: 44px;
     background: var(--cream);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 24px;
-    margin-bottom: 24px;
+    font-size: 20px;
+    margin-bottom: 14px;
   }
 
   .service-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 700;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     color: var(--green-dark);
+    line-height: 1.25;
   }
 
   .service-desc {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.65;
     color: var(--text-muted);
   }
 
   /* ── CONTACT ── */
-  .contact {
-    background: var(--green-dark);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
+  .contact { background: var(--green-dark); }
   .contact .section-title { color: var(--white); }
   .contact .section-label { color: var(--green-light); }
-  .contact .section-body { color: rgba(255,255,255,0.6); }
+  .contact .section-body { color: rgba(255,255,255,0.6); margin-bottom: 0; }
 
-  .contact-details { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .contact-details { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
 
   .contact-item {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: flex-start;
     color: rgba(255,255,255,0.8);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.6;
   }
 
   .contact-item-icon {
-    width: 44px; height: 44px;
+    width: 40px; height: 40px;
     background: rgba(82,183,136,0.15);
     border: 1px solid rgba(82,183,136,0.3);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     flex-shrink: 0;
   }
 
-  .contact-item strong { color: var(--white); display: block; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+  .contact-item strong {
+    color: var(--white);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
 
-  .map-placeholder {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 4px;
-    height: 340px;
+  /* Map block */
+  .map-block { margin-top: 36px; }
+
+  .map-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    color: rgba(255,255,255,0.4);
-    font-size: 14px;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    height: 200px;
+    text-decoration: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    width: 100%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(82,183,136,0.2);
   }
 
-  .map-placeholder .big-icon { font-size: 48px; opacity: 0.3; }
+  .map-btn .big-icon { font-size: 44px; opacity: 0.4; }
+  .map-btn .map-cta { color: var(--green-light); font-size: 13px; }
 
   .map-address {
-    margin-top: 24px;
+    margin-top: 16px;
     background: rgba(201,168,76,0.12);
     border: 1px solid rgba(201,168,76,0.25);
     border-radius: 4px;
-    padding: 20px 24px;
+    padding: 16px 18px;
     color: rgba(255,255,255,0.75);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
   }
 
   .map-address strong { color: var(--gold); display: block; margin-bottom: 4px; }
 
+  /* FLOATING CALL BUTTON (mobile) */
+  .fab-call {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 999;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(201,168,76,0.5); }
+    50% { box-shadow: 0 4px 32px rgba(201,168,76,0.75); }
+  }
+
   /* ── FOOTER ── */
   footer {
     background: #0f2520;
-    padding: 28px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    padding: 20px 20px;
+    text-align: center;
   }
 
-  footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 12px; line-height: 1.7; }
   footer a { color: var(--green-light); text-decoration: none; }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 60px 32px 40px; }
-    .hero-right { display: none; }
-    .about { grid-template-columns: 1fr; gap: 40px; padding: 60px 32px; }
-    .services-grid { grid-template-columns: 1fr 1fr; }
-    .contact { grid-template-columns: 1fr; padding: 60px 32px; }
-    section { padding: 60px 32px; }
-    .info-strip { padding: 20px 32px; gap: 24px; }
-    footer { padding: 24px 32px; }
-  }
+  /* ── DESKTOP OVERRIDES ── */
+  @media (min-width: 768px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding: 0;
+      text-align: left;
+    }
 
-  @media (max-width: 600px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .about-stats { grid-template-columns: 1fr 1fr; }
+    .hero-inner {
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-photo { display: none; }
+
+    .qual-row { justify-content: flex-start; }
+    .cta-row { justify-content: flex-start; }
+    .hero-divider { margin: 0 0 36px; }
+
+    .hero-right-panel {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      padding-bottom: 0;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 380px;
+      max-width: 90%;
+      z-index: 1;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(8%) contrast(1.05);
+    }
+
+    .photo-frame {
+      position: absolute;
+      top: 30px; left: -20px;
+      right: 20px; bottom: -1px;
+      border: 1px solid rgba(82,183,136,0.25);
+      pointer-events: none;
+    }
+
+    .info-grid { grid-template-columns: repeat(4, 1fr); }
+    .info-item { border-right: 1px solid rgba(255,255,255,0.1); border-bottom: none; padding: 24px 20px; }
+    .info-item:last-child { border-right: none; }
+    .info-icon { width: 36px; height: 36px; font-size: 15px; }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about { padding: 100px 60px; }
+    .doc-card { margin-top: 0; }
+
+    .services { padding: 100px 60px; }
+    .services-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-card { padding: 36px 28px; }
+    .service-name { font-size: 22px; }
+    .service-desc { font-size: 14px; }
+
+    .contact { padding: 100px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .map-btn { height: 300px; }
+    .map-block { margin-top: 0; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 28px 60px; text-align: left; }
+    footer p { font-size: 13px; }
+
+    .fab-call { display: none; }
   }
 </style>
 </head>
@@ -546,7 +582,12 @@
 
 <!-- ═══ HERO ═══ -->
 <section class="hero">
-  <div class="hero-left">
+  <div class="hero-inner">
+    <!-- Mobile: show photo avatar at top -->
+    <div class="hero-photo">
+      <img src="dr.jpeg" alt="Dr. Pramod Kashinath Bhoir" onerror="this.style.display='none';this.parentNode.innerHTML='👨‍⚕️'">
+    </div>
+
     <span class="clinic-badge">Preyas Clinic</span>
     <h1 class="hero-title">Dr. Pramod<br><span>Kashinath Bhoir</span></h1>
     <p class="hero-subtitle">Homoeopathic &amp; General Practitioner</p>
@@ -559,104 +600,122 @@
     </div>
     <div class="cta-row">
       <a href="tel:9420278837" class="btn-primary">📞 Call Now</a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="btn-outline">📍 Get Directions</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="btn-outline">📍 Directions</a>
     </div>
   </div>
-  <div class="hero-right">
+
+  <!-- Desktop only photo panel -->
+  <div class="hero-right-panel" style="display:none;">
     <div class="photo-wrap">
       <div class="photo-frame"></div>
-      <div class="photo-accent"></div>
       <img src="dr.jpeg" alt="Dr. Pramod Kashinath Bhoir">
     </div>
   </div>
 </section>
 
+<script>
+  // Show desktop photo panel on wide screens
+  if (window.innerWidth >= 768) {
+    document.querySelector('.hero-right-panel').style.display = 'flex';
+    document.querySelector('.hero-photo').style.display = 'none';
+  }
+  window.addEventListener('resize', () => {
+    const isDesktop = window.innerWidth >= 768;
+    document.querySelector('.hero-right-panel').style.display = isDesktop ? 'flex' : 'none';
+    document.querySelector('.hero-photo').style.display = isDesktop ? 'none' : 'flex';
+  });
+</script>
+
 <!-- ═══ INFO STRIP ═══ -->
 <div class="info-strip">
-  <div class="info-item">
-    <div class="info-icon">📞</div>
-    <div>
-      <strong>Contact</strong>
-      +91 94202 78837
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text">
+        <strong>Contact</strong>
+        <span>+91 94202 78837</span>
+      </div>
     </div>
-  </div>
-  <div class="info-item">
-    <div class="info-icon">📍</div>
-    <div>
-      <strong>Location</strong>
-      Saralgaon, Murbad, Thane
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text">
+        <strong>Location</strong>
+        <span>Saralgaon, Murbad, Thane</span>
+      </div>
     </div>
-  </div>
-  <div class="info-item">
-    <div class="info-icon">🏥</div>
-    <div>
-      <strong>Speciality</strong>
-      Homoeopathy &amp; General Practice
+    <div class="info-item">
+      <div class="info-icon">🏥</div>
+      <div class="info-text">
+        <strong>Speciality</strong>
+        <span>Homoeopathy &amp; GP</span>
+      </div>
     </div>
-  </div>
-  <div class="info-item">
-    <div class="info-icon">📅</div>
-    <div>
-      <strong>Consultation</strong>
-      9AM–2PM | 4PM–9PM (Sun: Emergency 10AM–1PM)
+    <div class="info-item">
+      <div class="info-icon">📅</div>
+      <div class="info-text">
+        <strong>Timing</strong>
+        <span>9AM–2PM · 4PM–9PM</span>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- ═══ ABOUT ═══ -->
 <section class="about">
-  <div class="about-left">
-    <p class="section-label">About the Doctor</p>
-    <h2 class="section-title">Compassionate Care,<br><em>Holistic Healing</em></h2>
-    <p class="section-body">
-      Dr. Pramod Kashinath Bhoir is a qualified Homoeopathic Consultant and Allopathic General Practitioner serving the community of Saralgaon and surrounding areas in Murbad Taluka, Thane District. With a deep commitment to patient well-being, he combines classical homoeopathic principles with modern general medicine to deliver comprehensive, personalized healthcare.
-    </p>
-    <div class="about-stats">
-      <div class="stat-card">
-        <div class="stat-num">BHMS</div>
-        <div class="stat-label">Homoeopathy Degree</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">CCMP</div>
-        <div class="stat-label">Certified Practitioner</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">2</div>
-        <div class="stat-label">Specialities Offered</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">10+</div>
-        <div class="stat-label">Years of Service</div>
+  <div class="about-inner">
+    <div class="about-left">
+      <p class="section-label">About the Doctor</p>
+      <h2 class="section-title">Compassionate Care,<br><em>Holistic Healing</em></h2>
+      <p class="section-body">
+        Dr. Pramod Kashinath Bhoir is a qualified Homoeopathic Consultant and Allopathic General Practitioner serving the community of Saralgaon and surrounding areas in Murbad Taluka, Thane District. With a deep commitment to patient well-being, he combines classical homoeopathic principles with modern general medicine to deliver comprehensive, personalized healthcare.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">BHMS</div>
+          <div class="stat-label">Homoeopathy Degree</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">CCMP</div>
+          <div class="stat-label">Certified Practitioner</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Specialities Offered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years of Service</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="about-right">
-    <div class="doc-card">
-      <div class="doc-card-name">Dr. Pramod K. Bhoir</div>
-      <div class="doc-card-title">Homoeopathic Consultant · Allopathic GP</div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">🎓</span>
-        <span>BHMS (Bachelor of Homoeopathic Medicine &amp; Surgery)</span>
-      </div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">📜</span>
-        <span>CCMP (Certificate Course in Materia Pura)</span>
-      </div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">🎂</span>
-        <span>Date of Birth: 14th July 1986</span>
-      </div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">🏥</span>
-        <span>Preyas Clinic, Saralgaon</span>
-      </div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">📍</span>
-        <span>Taluka Murbad, District Thane – 421401</span>
-      </div>
-      <div class="doc-detail-row">
-        <span class="doc-detail-icon">📞</span>
-        <span>+91 94202 78837</span>
+    <div class="about-right">
+      <div class="doc-card">
+        <div class="doc-card-name">Dr. Pramod K. Bhoir</div>
+        <div class="doc-card-title">Homoeopathic Consultant · Allopathic GP</div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">🎓</span>
+          <span>BHMS (Bachelor of Homoeopathic Medicine &amp; Surgery)</span>
+        </div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">📜</span>
+          <span>CCMP (Certificate Course in Materia Pura)</span>
+        </div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">🎂</span>
+          <span>Date of Birth: 14th July 1986</span>
+        </div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">🏥</span>
+          <span>Preyas Clinic, Saralgaon</span>
+        </div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">📍</span>
+          <span>Taluka Murbad, District Thane – 421401</span>
+        </div>
+        <div class="doc-detail-row">
+          <span class="doc-detail-icon">📞</span>
+          <span>+91 94202 78837</span>
+        </div>
       </div>
     </div>
   </div>
@@ -665,42 +724,40 @@
 <!-- ═══ SERVICES ═══ -->
 <section class="services">
   <div class="services-header">
-    <div>
-      <p class="section-label">What We Offer</p>
-      <h2 class="section-title">Our <em>Services</em></h2>
-    </div>
-    <p style="color: var(--text-muted); font-size: 15px; max-width: 360px;">Delivering trusted medical care through both homoeopathic and allopathic disciplines.</p>
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Trusted medical care through homoeopathic and allopathic disciplines.</p>
   </div>
   <div class="services-grid">
     <div class="service-card">
       <div class="service-icon">🌿</div>
       <div class="service-name">Homoeopathic Consultation</div>
-      <p class="service-desc">Classical homoeopathic treatment tailored to each patient's constitution. Effective for chronic and acute conditions alike.</p>
+      <p class="service-desc">Classical homoeopathic treatment tailored to each patient's constitution for chronic and acute conditions.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">🩺</div>
       <div class="service-name">General Practice (Allopathic)</div>
-      <p class="service-desc">Diagnosis and treatment of common illnesses, infections, fevers, and day-to-day health concerns using modern medicine.</p>
+      <p class="service-desc">Diagnosis and treatment of common illnesses, infections, and fevers using modern medicine.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">👨‍👩‍👧</div>
       <div class="service-name">Family Healthcare</div>
-      <p class="service-desc">Comprehensive care for all age groups — from infants and children to adults and the elderly — under one roof.</p>
+      <p class="service-desc">Care for all age groups — from infants to the elderly — under one roof.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">💊</div>
       <div class="service-name">Chronic Disease Management</div>
-      <p class="service-desc">Long-term management of conditions such as diabetes, hypertension, skin disorders, and respiratory issues.</p>
+      <p class="service-desc">Long-term management of diabetes, hypertension, skin disorders, and respiratory issues.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">🤒</div>
       <div class="service-name">Fever &amp; Infection Treatment</div>
-      <p class="service-desc">Prompt diagnosis and treatment of viral, bacterial, and seasonal infections for fast, safe recovery.</p>
+      <p class="service-desc">Prompt diagnosis and treatment of viral, bacterial, and seasonal infections.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">🧠</div>
       <div class="service-name">Preventive &amp; Wellness Care</div>
-      <p class="service-desc">Guidance on diet, lifestyle, and preventive measures to help patients maintain long-term health and well-being.</p>
+      <p class="service-desc">Diet, lifestyle, and preventive guidance for long-term health and well-being.</p>
     </div>
   </div>
 </section>
@@ -710,7 +767,7 @@
   <div>
     <p class="section-label">Find Us</p>
     <h2 class="section-title">Visit the <em>Clinic</em></h2>
-    <p class="section-body">We welcome walk-in patients and appointments. Located conveniently in Saralgaon, easily accessible from Murbad and nearby villages.</p>
+    <p class="section-body">We welcome walk-in patients and appointments. Located in Saralgaon, easily accessible from Murbad and nearby villages.</p>
     <div class="contact-details">
       <div class="contact-item">
         <div class="contact-item-icon">📍</div>
@@ -734,17 +791,18 @@
           <strong>Hours</strong>
           Morning: 9:00 AM – 2:00 PM<br>
           Evening: 4:00 PM – 9:00 PM<br>
-          <span style="color: #ff6b6b; font-size: 13px;">Sunday: Emergency Only – 10:00 AM to 1:00 PM</span>
+          <span style="color: #ff6b6b; font-size: 12px;">Sunday: Emergency Only – 10AM to 1PM</span>
         </div>
       </div>
     </div>
   </div>
-  <div>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="map-placeholder" style="text-decoration:none; cursor:pointer;">
+
+  <div class="map-block">
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Saralgaon,+Murbad,+Thane,+Maharashtra+421401" target="_blank" class="map-btn">
       <div class="big-icon">🗺️</div>
       <p>Saralgaon, Murbad Taluka</p>
       <p style="font-size:12px;">Thane District, Maharashtra 421401</p>
-      <p style="font-size:12px; color: var(--green-light); margin-top:8px;">▶ Click to Open in Google Maps</p>
+      <p class="map-cta">▶ Open in Google Maps</p>
     </a>
     <div class="map-address">
       <strong>📍 Preyas Clinic</strong>
@@ -759,6 +817,9 @@
   <p>© 2025 Preyas Clinic · Dr. Pramod Kashinath Bhoir · All rights reserved.</p>
   <p>Saralgaon, Murbad, Thane – <a href="tel:9420278837">+91 94202 78837</a></p>
 </footer>
+
+<!-- Floating Call Button (mobile only) -->
+<a href="tel:9420278837" class="fab-call" title="Call Now">📞</a>
 
 </body>
 </html>
